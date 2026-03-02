@@ -5,9 +5,9 @@ import '../config/api_config.dart';
 import '../models/weather_model.dart';
 
 class WeatherService {
-  // RRecupere la météo d'une seule ville
+  // RRecupere la meteo d'une seule ville
   Future<WeatherModel> getMeteoVille(String ville) async {
-    final url = Uri.parse(ApiConfig.buildUrl(ville));
+    final url = ApiConfig.buildUri(ville);
     final reponse = await http.get(url);
 
     if (reponse.statusCode == 200) {

@@ -10,8 +10,12 @@ class ApiConfig {
     'Kaolack',
   ];
 
-  //url de l'API pour une ville donne
-  static String buildUrl(String ville) {
-    return '$baseUrl?q=$ville&appid=$apiKey&units=metric&lang=fr';
+  static Uri buildUri(String ville) {
+    return Uri.https('api.openweathermap.org', '/data/2.5/weather', {
+      'q': ville,
+      'appid': apiKey,
+      'units': 'metric',
+      'lang': 'fr',
+    });
   }
 }
