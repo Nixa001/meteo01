@@ -1,4 +1,5 @@
 import 'package:examen_flutter/core/app_colors.dart';
+import 'package:examen_flutter/ui/screens/city_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -12,6 +13,13 @@ class WeatherCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
       onTap: () {
+         Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CityDetailScreen(cityData: data)
+          ),
+          (route) => true
+    );
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 16),
