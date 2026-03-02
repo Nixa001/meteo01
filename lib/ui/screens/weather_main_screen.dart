@@ -1,3 +1,4 @@
+import 'package:examen_flutter/core/cities_weather.dart';
 import 'package:examen_flutter/main.dart';
 import 'package:examen_flutter/ui/screens/home_screen.dart';
 import 'package:examen_flutter/ui/screens/loading_screen.dart';
@@ -13,14 +14,7 @@ class WeatherMainScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    // Données manuelles (Mocking) pour le design
-    final List<Map<String, dynamic>> citiesWeather = [
-      {'city': 'Dakar', 'temp': '28°', 'desc': 'Ensoleillé', 'icon': Icons.wb_sunny},
-      {'city': 'Paris', 'temp': '12°', 'desc': 'Pluvieux', 'icon': Icons.umbrella},
-      {'city': 'New York', 'temp': '18°', 'desc': 'Nuageux', 'icon': Icons.cloud},
-      {'city': 'Tokyo', 'temp': '22°', 'desc': 'Orageux', 'icon': Icons.thunderstorm},
-      {'city': 'Montreal', 'temp': '-5°', 'desc': 'Neige', 'icon': Icons.ac_unit},
-    ];
+   
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
