@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:examen_flutter/ui/screens/weather_main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/flutter_percent_indicator.dart';
@@ -43,7 +44,13 @@ class _LoadingScreenState extends State<LoadingScreen> {
   }
 
   void _navigateToResult() {
-    print("Chargement terminé ! Transition...");
+     Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (context) => WeatherMainScreen()
+      ),
+      (route) => true
+    );
   }
 
   @override
