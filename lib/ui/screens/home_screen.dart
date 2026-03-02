@@ -23,6 +23,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ],
+        leading: const SizedBox(),
         backgroundColor: Colors.transparent,
       ),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor, 
