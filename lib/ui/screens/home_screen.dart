@@ -1,5 +1,6 @@
 import 'package:examen_flutter/core/app_colors.dart';
 import 'package:examen_flutter/main.dart';
+import 'package:examen_flutter/ui/screens/loading_screen.dart';
 import 'package:examen_flutter/ui/widgets/theme_toggle.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -68,6 +69,13 @@ class HomeScreen extends StatelessWidget {
                 height: 65,
                 child: ElevatedButton(
                   onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => LoadingScreen()
+                      ),
+                      (route) => true
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.accentBlue,
