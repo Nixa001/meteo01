@@ -22,6 +22,7 @@ class MyApp extends StatelessWidget {
       listenable: themeManager,
       builder: (context, child) {
         return MaterialApp(
+          title: 'Meteo01',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
