@@ -1,5 +1,5 @@
-import 'package:examen_flutter/core/cities_weather.dart';
 import 'package:examen_flutter/main.dart';
+import 'package:examen_flutter/models/weather_model.dart';
 import 'package:examen_flutter/ui/screens/home_screen.dart';
 import 'package:examen_flutter/ui/screens/loading_screen.dart';
 import 'package:examen_flutter/ui/widgets/theme_toggle.dart';
@@ -9,7 +9,9 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../core/app_colors.dart';
 
 class WeatherMainScreen extends StatelessWidget {
-  const WeatherMainScreen({super.key});
+  final List<WeatherModel> villes;
+
+  const WeatherMainScreen({super.key, required this.villes});
 
   @override
   Widget build(BuildContext context) {
@@ -31,15 +33,13 @@ class WeatherMainScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: AppColors.accentBlue),
           onPressed: () {
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-              builder: (context) => HomeScreen()
-            ),
-            (route) => true
-          );
-        },
-      ),
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const HomeScreen()),
+              (route) => false,
+            );
+          },
+        ),
       ),
       body: SafeArea(
         child: Column(
@@ -51,17 +51,16 @@ class WeatherMainScreen extends StatelessWidget {
                 style: GoogleFonts.poppins(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+                  color: isDark ? Colors.white : Colors.black,
                 ),
               ),
             ),
             Expanded(
               child: ListView.builder(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                itemCount: citiesWeather.length,
+                itemCount: villes.length,
                 itemBuilder: (context, index) {
-                  final data = citiesWeather[index];
-                  return WeatherCard(data: data);
+                  return WeatherCard(model: villes[index]);
                 },
               ),
             ),
@@ -75,23 +74,28 @@ class WeatherMainScreen extends StatelessWidget {
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => LoadingScreen()
+                        builder: (context) => const LoadingScreen(),
                       ),
-                      (route) => true
+                      (route) => false,
                     );
                   },
                   icon: const Icon(Icons.refresh_rounded, color: AppColors.accentBlue),
                   label: Text(
                     "Recommencer",
-                    style: GoogleFonts.poppins(color: AppColors.accentBlue, fontWeight: FontWeight.w600),
+                    style: GoogleFonts.poppins(
+                      color: AppColors.accentBlue,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   style: TextButton.styleFrom(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                    backgroundColor: AppColors.accentBlue.withOpacity(0.1),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    backgroundColor: AppColors.accentBlue.withValues(alpha: 0.1),
                   ),
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),
