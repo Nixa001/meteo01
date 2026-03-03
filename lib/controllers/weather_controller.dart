@@ -12,6 +12,7 @@ class WeatherController extends ChangeNotifier {
   bool estTermine = false;
   String? erreur;
 
+  // demarre le chargement des ville
   Future<void> demarrer() async {
     villes = [];
     progression = 0.0;
@@ -24,7 +25,7 @@ class WeatherController extends ChangeNotifier {
     for (final nom in ApiConfig.villes) {
       try {
         final result = await _service.getMeteoVille(nom);
-        villes = [...villes, result];
+        villes.add(result);
         progression = (progression + step).clamp(0.0, 1.0);
         erreur = null;
       } catch (e) {
@@ -37,10 +38,6 @@ class WeatherController extends ChangeNotifier {
 
     estTermine = true;
     notifyListeners();
-  }
-
-  void recommencer() {
-    demarrer();
   }
 
   void retenter() {

@@ -51,12 +51,9 @@ class _LoadingScreenState extends State<LoadingScreen> {
   }
 
   String get _message {
-    if (_controller.progression > 0.8) {
-      return "Plus que quelques secondes avant d'avoir le résultat…";
-    } else if (_controller.progression > 0.4) {
-      return "C'est presque fini…";
-    }
-    return "Nous téléchargeons les données…";
+    if (_controller.progression > 0.8) return "Presque fini...";
+    if (_controller.progression > 0.4) return "Chargement en cours...";
+    return "Téléchargement des données...";
   }
 
   @override
@@ -124,16 +121,12 @@ class _LoadingScreenState extends State<LoadingScreen> {
                 padding: EdgeInsets.zero,
               ),
               const SizedBox(height: 30),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 500),
-                child: Text(
-                  _message,
-                  key: ValueKey(_message),
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins(
-                    color: isDark ? Colors.white : Colors.black87,
-                    fontSize: 16,
-                  ),
+              Text(
+                _message,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  color: isDark ? Colors.white : Colors.black87,
+                  fontSize: 16,
                 ),
               ),
             ],
