@@ -3,10 +3,15 @@ import 'package:examen_flutter/providers/theme_manager.dart';
 import 'package:examen_flutter/ui/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 // add device preview
-// import 'package:device_preview/device_preview.dart';
+import 'package:device_preview/device_preview.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    DevicePreview(
+      enabled: true,
+      builder: (context) => const MyApp(), // Wrap your app
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
