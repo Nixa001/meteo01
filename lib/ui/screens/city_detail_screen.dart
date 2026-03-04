@@ -1,23 +1,21 @@
+import 'package:examen_flutter/models/weather_model.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/app_colors.dart';
 
 class CityDetailScreen extends StatelessWidget {
-  final Map<String, dynamic> cityData;
+  final WeatherModel model;
 
-  const CityDetailScreen({super.key, required this.cityData});
+  const CityDetailScreen({super.key, required this.model});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
-    final double lat = cityData['lat'] ?? 14.6937; // Valeur par défaut si null
-    final double lng = cityData['lng'] ?? -17.4441;
-    final LatLng cityLocation = LatLng(lat, lng); 
+    final cityLocation = LatLng(model.latitude, model.longitude);
 
     return Scaffold(
-      extendBodyBehindAppBar: true, 
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -32,9 +30,9 @@ class CityDetailScreen extends StatelessWidget {
             ),
             markers: {
               Marker(
-                markerId: MarkerId(cityData['city']),
+                markerId: MarkerId(model.ville),
                 position: cityLocation,
-                infoWindow: InfoWindow(title: cityData['city']),
+                infoWindow: InfoWindow(title: model.ville),
               ),
             },
             myLocationButtonEnabled: false,
@@ -45,40 +43,53 @@ class CityDetailScreen extends StatelessWidget {
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
-              height: 300,
               width: double.infinity,
               margin: const EdgeInsets.all(20),
               padding: const EdgeInsets.all(25),
               decoration: BoxDecoration(
-                color: isDark ? Colors.black.withOpacity(0.8) : Colors.white.withOpacity(0.8),
+                color: isDark
+                    ? Colors.black.withValues(alpha: 0.8)
+                    : Colors.white.withValues(alpha: 0.8),
                 borderRadius: BorderRadius.circular(32),
-                border: Border.all(color: Colors.white.withOpacity(0.2)),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.2),
+                ),
               ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    cityData['city'],
-                    style: GoogleFonts.poppins(fontSize: 28, fontWeight: FontWeight.bold),
+                    model.ville,
+                    style: GoogleFonts.poppins(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Text(
-                    "${cityData['temp']}",
-                    style: GoogleFonts.poppins(fontSize: 48, fontWeight: FontWeight.w300),
+                    '${model.temperature.round()}°C',
+                    style: GoogleFonts.poppins(
+                      fontSize: 48,
+                      fontWeight: FontWeight.w300,
+                    ),
                   ),
                   Text(
-                    cityData['desc'],
-                    style: GoogleFonts.poppins(color: AppColors.textSecondary, fontSize: 18),
+                    model.description,
+                    style: GoogleFonts.poppins(
+                      color: AppColors.textSecondary,
+                      fontSize: 18,
+                    ),
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      buildMiniStat("Vent", "12 km/h"),
-                      buildMiniStat("Humidité", "78%"),
-                      buildMiniStat("Indice UV", "Faible"),
+                      _buildStat("Vent", "${model.vitesseVent.toStringAsFixed(1)} m/s"),
+                      _buildStat("Humidité", "${model.humidite}%"),
+                      _buildStat("Coord.", "${model.latitude.toStringAsFixed(1)}, ${model.longitude.toStringAsFixed(1)}"),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -88,10 +99,11 @@ class CityDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget buildMiniStat(String label, String value) {
+  Widget _buildStat(String label, String value) {
     return Column(
       children: [
         Text(label, style: const TextStyle(color: AppColors.textSecondary)),
+        const SizedBox(height: 4),
         Text(value, style: const TextStyle(fontWeight: FontWeight.bold)),
       ],
     );
